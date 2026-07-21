@@ -92,6 +92,15 @@
   .privacy .wrap{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:54px 24px;flex-wrap:wrap;}
   .privacy h2{font-size:28px;}.privacy p{color:var(--muted);margin-top:8px;max-width:560px;}
 
+  .reqForm{margin-top:32px;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;}
+  .reqRow{display:flex;gap:16px;}
+  @media(max-width:600px){.reqRow{flex-direction:column;}}
+  .reqField{flex:1;margin-bottom:16px;display:flex;flex-direction:column;}
+  .reqField label{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px;}
+  .reqField input,.reqField textarea{border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--text);background:var(--bg);font-family:inherit;}
+  .reqField input:focus,.reqField textarea:focus{outline:none;border-color:var(--primary);}
+  #demo-talep .tryBtn{background:var(--primary);color:#fff;}
+
   footer{background:#0B1D14;color:#9FB4A6;padding:56px 0 40px;}
   footer .top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;}
   footer .brand{color:#fff;}
@@ -108,7 +117,7 @@
     <a href="#ozellikler">Özellikler</a>
     <a href="#ekranlar">Ekranlar</a>
     <a href="#gizlilik">Gizlilik</a>
-    <a href="https://demo.garajiva.com" style="color:var(--primary);font-weight:800">Demo</a>
+    <a href="#demo-talep" style="color:var(--primary);font-weight:800">Demo talep et</a>
   </div>
 </nav></div></header>
 
@@ -117,8 +126,8 @@
     <h1>Oto servisiniz<br/>cebinizde</h1>
     <p class="lead">Müşteri, araç, servis, ödeme, stok, randevu ve muhasebeyi tek uygulamada yönetin. İnternet gerekmez; verileriniz yalnızca cihazınızda kalır.</p>
     <div class="demoCta">
-      <a href="https://demo.garajiva.com" class="tryBtn">▶ Tarayıcıda hemen dene</a>
-      <span class="demoNote">İndirmeye gerek yok · doğrudan tarayıcıda çalışır</span>
+      <a href="#demo-talep" class="tryBtn">Demo talep et</a>
+      <span class="demoNote">Erişim talep üzerine açılır · bilgilerinizi bırakın, size özel link gönderelim</span>
     </div>
     <div class="badges">
       <div class="storebadge"><b>🍎 App Store</b><span>Yakında</span></div>
@@ -163,6 +172,25 @@
     <p>Garajiva; müşteri, araç ve servis kayıtlarını yalnızca telefonunuzda saklar. Geliştirici sunucusuna hiçbir veri göndermez. Reklam, analiz veya takip yoktur.</p>
   </div>
   <a class="btn" href="privacy.html">Gizlilik Politikası →</a>
+</div></section>
+
+<section class="block" id="demo-talep"><div class="wrap" style="max-width:720px">
+  <div class="eyebrow">Demo talep et</div>
+  <h2>Uygulamayı denemek ister misiniz?</h2>
+  <p class="sub">Demo erişimi talep üzerine açılır. Bilgilerinizi bırakın; kısa sürede size özel bir deneme linki gönderelim. Dilerseniz doğrudan <a href="mailto:support@garajiva.com" style="color:var(--primary);font-weight:700">support@garajiva.com</a> adresine de yazabilirsiniz.</p>
+  <div class="reqForm">
+    <div class="reqRow">
+      <div class="reqField"><label>Ad Soyad *</label><input id="rf-name" type="text" placeholder="Adınız"/></div>
+      <div class="reqField"><label>İşletme / servis</label><input id="rf-biz" type="text" placeholder="Dükkan adı"/></div>
+    </div>
+    <div class="reqRow">
+      <div class="reqField"><label>Telefon *</label><input id="rf-phone" type="tel" placeholder="05xx xxx xx xx"/></div>
+      <div class="reqField"><label>E-posta</label><input id="rf-email" type="email" placeholder="ornek@eposta.com"/></div>
+    </div>
+    <div class="reqField"><label>Not (isteğe bağlı)</label><textarea id="rf-note" rows="3" placeholder="Eklemek istedikleriniz"></textarea></div>
+    <button class="tryBtn" style="border:none;cursor:pointer;width:100%;margin-top:6px" onclick="sendDemoRequest()">Talep gönder</button>
+    <p id="rf-msg" class="demoNote" style="color:var(--muted);text-align:center;min-height:18px"></p>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
@@ -227,6 +255,29 @@ document.getElementById('heroScreen').innerHTML=dashboard();
 document.getElementById('s1').innerHTML=dashboard();
 document.getElementById('s2').innerHTML=form();
 document.getElementById('s3').innerHTML=accounting();
+
+function sendDemoRequest(){
+  const name=document.getElementById('rf-name').value.trim();
+  const biz=document.getElementById('rf-biz').value.trim();
+  const phone=document.getElementById('rf-phone').value.trim();
+  const email=document.getElementById('rf-email').value.trim();
+  const note=document.getElementById('rf-note').value.trim();
+  const msg=document.getElementById('rf-msg');
+  if(!name||!phone){ msg.style.color='#B42318'; msg.textContent='Lütfen ad ve telefon alanlarını doldurun.'; return; }
+  const body=[
+    'Garajiva demo talebi',
+    '',
+    'Ad Soyad: '+name,
+    'İşletme: '+(biz||'-'),
+    'Telefon: '+phone,
+    'E-posta: '+(email||'-'),
+    'Not: '+(note||'-'),
+  ].join('\n');
+  const url='mailto:support@garajiva.com?subject='+encodeURIComponent('Demo talebi — '+name)+'&body='+encodeURIComponent(body);
+  window.location.href=url;
+  msg.style.color='#176B43';
+  msg.textContent='E-posta uygulamanız açılıyor. Talebinizi göndermek için "Gönder"e basmanız yeterli.';
+}
 </script>
 </body>
 </html>
