@@ -1,0 +1,8 @@
+name = "garajiva-web"
+compatibility_date = "2025-01-01"
+
+# Statik site: ./ içindeki index.html, privacy.html ve logo.png sunulur.
+# Ayrı bir Worker script'i yok; sadece statik dosya sunumu yapılır.
+[assets]
+directory = "./"
+not_found_handling = "404-page"
