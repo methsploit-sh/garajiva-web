@@ -5,4 +5,3 @@ compatibility_date = "2025-01-01"
 # Ayrı bir Worker script'i yok; sadece statik dosya sunumu yapılır.
 [assets]
 directory = "./"
-not_found_handling = "404-page"
