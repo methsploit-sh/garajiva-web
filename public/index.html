@@ -188,7 +188,8 @@
       <div class="reqField"><label>E-posta</label><input id="rf-email" type="email" placeholder="ornek@eposta.com"/></div>
     </div>
     <div class="reqField"><label>Not (isteğe bağlı)</label><textarea id="rf-note" rows="3" placeholder="Eklemek istedikleriniz"></textarea></div>
-    <button class="tryBtn" style="border:none;cursor:pointer;width:100%;margin-top:6px" onclick="sendDemoRequest()">Talep gönder</button>
+    <input type="text" id="rf-botcheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
+    <button id="rf-submit" class="tryBtn" style="border:none;cursor:pointer;width:100%;margin-top:6px" onclick="sendDemoRequest()">Talep gönder</button>
     <p id="rf-msg" class="demoNote" style="color:var(--muted);text-align:center;min-height:18px"></p>
   </div>
 </div></section>
@@ -256,27 +257,50 @@ document.getElementById('s1').innerHTML=dashboard();
 document.getElementById('s2').innerHTML=form();
 document.getElementById('s3').innerHTML=accounting();
 
-function sendDemoRequest(){
+async function sendDemoRequest(){
   const name=document.getElementById('rf-name').value.trim();
   const biz=document.getElementById('rf-biz').value.trim();
   const phone=document.getElementById('rf-phone').value.trim();
   const email=document.getElementById('rf-email').value.trim();
   const note=document.getElementById('rf-note').value.trim();
+  const botcheck=document.getElementById('rf-botcheck').value;
   const msg=document.getElementById('rf-msg');
+  const btn=document.getElementById('rf-submit');
   if(!name||!phone){ msg.style.color='#B42318'; msg.textContent='Lütfen ad ve telefon alanlarını doldurun.'; return; }
-  const body=[
-    'Garajiva demo talebi',
-    '',
-    'Ad Soyad: '+name,
-    'İşletme: '+(biz||'-'),
-    'Telefon: '+phone,
-    'E-posta: '+(email||'-'),
-    'Not: '+(note||'-'),
-  ].join('\n');
-  const url='mailto:support@garajiva.com?subject='+encodeURIComponent('Demo talebi — '+name)+'&body='+encodeURIComponent(body);
-  window.location.href=url;
-  msg.style.color='#176B43';
-  msg.textContent='E-posta uygulamanız açılıyor. Talebinizi göndermek için "Gönder"e basmanız yeterli.';
+  btn.disabled=true;
+  msg.style.color='#5D6D64';
+  msg.textContent='Gönderiliyor…';
+  try{
+    const res=await fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({
+        access_key:'89262c09-dccf-41ed-83db-94ed255b08fc',
+        subject:'Garajiva demo talebi — '+name,
+        from_name:'Garajiva Web',
+        botcheck:botcheck,
+        replyto:email||'',
+        'Ad Soyad':name,
+        'İşletme':biz||'-',
+        'Telefon':phone,
+        'E-posta':email||'-',
+        'Not':note||'-',
+      }),
+    });
+    const data=await res.json();
+    if(data.success){
+      msg.style.color='#176B43';
+      msg.textContent='Talebiniz alındı! En kısa sürede size dönüş yapacağız.';
+      ['rf-name','rf-biz','rf-phone','rf-email','rf-note'].forEach((id)=>{document.getElementById(id).value='';});
+    }else{
+      throw new Error(data.message||'Gönderilemedi');
+    }
+  }catch(e){
+    msg.style.color='#B42318';
+    msg.textContent='Talep gönderilemedi. Lütfen support@garajiva.com adresine yazın.';
+  }finally{
+    btn.disabled=false;
+  }
 }
 </script>
 </body>
