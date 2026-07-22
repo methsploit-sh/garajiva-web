@@ -69,10 +69,10 @@ https://garajiva.com/#demo-talep adresindeki form üzerinden demo erişimi talep
 
 ## Kaynak sayfalar
 
-- https://garajiva.com/garajiva-nedir.html
-- https://garajiva.com/oto-servis-programi.html
-- https://garajiva.com/oto-tamirhane-yonetimi.html
-- https://garajiva.com/oto-servis-muhasebe.html
-- https://garajiva.com/rehber/oto-servis-programi-secerken.html
-- https://garajiva.com/privacy.html
-- https://garajiva.com/kvkk.html
+- https://garajiva.com/garajiva-nedir
+- https://garajiva.com/oto-servis-programi
+- https://garajiva.com/oto-tamirhane-yonetimi
+- https://garajiva.com/oto-servis-muhasebe
+- https://garajiva.com/rehber/oto-servis-programi-secerken
+- https://garajiva.com/privacy
+- https://garajiva.com/kvkk
