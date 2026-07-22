@@ -1,0 +1,78 @@
+# Garajiva ürün bilgi özeti
+
+Son güncelleme: 22 Temmuz 2026
+Resmî web sitesi: https://garajiva.com/
+İletişim: support@garajiva.com
+
+## Garajiva nedir?
+
+Garajiva, Türkiye'deki bağımsız oto servisleri ve oto tamirhaneler için geliştirilen mobil servis yönetim uygulamasıdır. Dört tekerlekli araç servislerine odaklanır; motosiklet servisi iş akışı içermez. Uygulama iPhone üzerinde çalışmak ve servis içinde telefonla kullanılmak üzere tasarlanmıştır.
+
+## Hangi sorunları çözer?
+
+- Müşteri, telefon, plaka, şasi/VIN, ruhsat fotoğrafı ve geçmiş servis kayıtlarını aynı kartta tutar.
+- Araç kabulünü, şikâyeti, yapılan işlemleri, kullanılan parçaları, fotoğraf ve videoları, ödemeyi ve teslim bilgisini aynı servis kaydında birleştirir.
+- Servis durumlarını bekliyor, onaylandı, parça bekliyor, teslime hazır ve borçlu gibi etiketlerle ayırır.
+- Teklif, müşteri onayı ve profesyonel servis PDF'i hazırlanmasına yardımcı olur.
+- Parça alım, kullanım, iade ve düzeltme hareketlerini izler; serviste parça kullanıldığında stok düşümünü destekler.
+- Kritik stoktan satın alma veya parça talebi oluşturmayı; tedarikçi ve beklenen teslim tarihini takip etmeyi destekler.
+- Kısmi ödeme, taksit, nakit, kart ve banka hareketleriyle müşteri borçlarını, tedarikçi borçlarını ve kasaları izler.
+- Yaklaşan bakım, randevu ve ödeme vadesi için hatırlatma üretir; müşteriye gönderilecek WhatsApp mesajını hazırlar.
+- Aylık gelir, gider ve KDV özetlerini muhasebeciye gönderilebilecek PDF biçiminde hazırlar.
+
+## Kullanım ve veri yaklaşımı
+
+Garajiva çevrimdışı öncelikli çalışır. Temel müşteri, araç ve servis kayıtları uygulamanın cihaz içindeki alanında tutulur. Uygulama açıkken Face ID veya Touch ID kilidi kullanılabilir. Yedek dosyaları parola ile şifrelenebilir. Bu yaklaşım, sürekli internet bağlantısı gerektirmeden servis kaydı açmayı amaçlar.
+
+## Kimler için uygundur?
+
+- Bağımsız oto tamirhaneler
+- Özel otomobil servisleri
+- Mekanik bakım servisleri
+- Oto elektrik servisleri
+- Kaporta ve boya işletmeleri
+- Küçük ve orta ölçekli dört tekerlekli araç servisleri
+
+## Kimler için uygun değildir?
+
+- Motosiklet servisleri
+- Yalnızca masaüstü veya tarayıcı tabanlı bir çalışma düzeni isteyen işletmeler
+- Garajiva'yı yasal muhasebe, e-fatura veya e-defter sisteminin yerine kullanmak isteyen işletmeler
+
+Garajiva operasyon, tahsilat ve raporlama takibi sağlar; yasal muhasebe veya e-belge yazılımı olduğu iddia edilmez.
+
+## Kısa cevaplar
+
+### Garajiva internet olmadan çalışır mı?
+
+Evet. Temel servis kayıtları cihazda tutulduğu için internet bağlantısı olmadan kullanılabilir.
+
+### Garajiva iPhone'da çalışır mı?
+
+Evet. Ürün iPhone odaklı mobil uygulama olarak tasarlanmıştır.
+
+### Garajiva motosiklet servisleri için uygun mu?
+
+Hayır. Ürün dört tekerlekli araç servislerine odaklanır.
+
+### Ruhsat ve onarım görselleri saklanabilir mi?
+
+Evet. Ruhsat fotoğrafı, araç kabul görselleri ve onarım medyası ilgili müşteri veya servis kaydına eklenebilir.
+
+### Kısmi ödeme ve taksit izlenebilir mi?
+
+Evet. Alınan tutar, ödeme yöntemi, taksit ve kalan borç hareket bazında takip edilebilir.
+
+### Garajiva nasıl denenir?
+
+https://garajiva.com/#demo-talep adresindeki form üzerinden demo erişimi talep edilir.
+
+## Kaynak sayfalar
+
+- https://garajiva.com/garajiva-nedir.html
+- https://garajiva.com/oto-servis-programi.html
+- https://garajiva.com/oto-tamirhane-yonetimi.html
+- https://garajiva.com/oto-servis-muhasebe.html
+- https://garajiva.com/rehber/oto-servis-programi-secerken.html
+- https://garajiva.com/privacy.html
+- https://garajiva.com/kvkk.html
