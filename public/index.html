@@ -600,8 +600,8 @@
             <div class="field"><label for="rf-biz">İşletme / servis</label><input id="rf-biz" name="business" type="text" autocomplete="organization" placeholder="Dükkan adı" /></div>
           </div>
           <div class="form-row">
-            <div class="field"><label for="rf-phone">Telefon *</label><input id="rf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required /></div>
-            <div class="field"><label for="rf-email">E-posta</label><input id="rf-email" name="email" type="email" autocomplete="email" placeholder="ornek@eposta.com" /></div>
+            <div class="field"><label for="rf-phone">Telefon</label><input id="rf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx (isteğe bağlı)" /></div>
+            <div class="field"><label for="rf-email">E-posta *</label><input id="rf-email" name="email" type="email" autocomplete="email" placeholder="ornek@eposta.com" required /></div>
           </div>
           <div class="field"><label for="rf-note">Kısaca neyi görmek istersiniz?</label><textarea id="rf-note" name="note" rows="3" placeholder="Örn. stok, servis kaydı veya muhasebe ekranı"></textarea></div>
           <input type="text" id="rf-botcheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" />
@@ -655,9 +655,9 @@
       const botcheck = document.getElementById('rf-botcheck').value;
       const consent = document.getElementById('rf-consent').checked;
 
-      if (!name || !phone) {
+      if (!name || !email) {
         formMessage.style.color = '#b42318';
-        formMessage.textContent = 'Ad soyad ve telefon alanlarını doldurun.';
+        formMessage.textContent = 'Ad soyad ve e-posta alanlarını doldurun.';
         return;
       }
 
@@ -684,8 +684,8 @@
             replyto: email || '',
             'Ad Soyad': name,
             'İşletme': business || '-',
-            'Telefon': phone,
-            'E-posta': email || '-',
+            'Telefon': phone || '-',
+            'E-posta': email,
             'Not': note || '-',
             'KVKK Onayı': 'Evet (' + new Date().toLocaleString('tr-TR') + ')',
           }),
