@@ -6,16 +6,16 @@ Garajiva; müşteri ve araç geçmişini, iş emirlerini, servis durumlarını, 
 
 ## Ürün bilgileri
 
-- [Garajiva nedir?](https://garajiva.com/garajiva-nedir.html): Hedef kullanıcı, kapsam, temel özellikler, sınırlar ve kısa cevaplar.
-- [Oto servis programı](https://garajiva.com/oto-servis-programi.html): Müşteri, araç, servis geçmişi, stok, tahsilat ve bakım takibi.
-- [Oto tamirhane yönetimi](https://garajiva.com/oto-tamirhane-yonetimi.html): Araç kabulünden teslimata günlük servis iş akışı.
-- [Oto servis muhasebe ve cari takip](https://garajiva.com/oto-servis-muhasebe.html): Kısmi ödeme, borç, kasa, gider, KDV özeti ve muhasebeci PDF'i.
-- [Oto servis programı seçme rehberi](https://garajiva.com/rehber/oto-servis-programi-secerken.html): Bir servis uygulamasını değerlendirirken kontrol edilecek sekiz konu.
+- [Garajiva nedir?](https://garajiva.com/garajiva-nedir): Hedef kullanıcı, kapsam, temel özellikler, sınırlar ve kısa cevaplar.
+- [Oto servis programı](https://garajiva.com/oto-servis-programi): Müşteri, araç, servis geçmişi, stok, tahsilat ve bakım takibi.
+- [Oto tamirhane yönetimi](https://garajiva.com/oto-tamirhane-yonetimi): Araç kabulünden teslimata günlük servis iş akışı.
+- [Oto servis muhasebe ve cari takip](https://garajiva.com/oto-servis-muhasebe): Kısmi ödeme, borç, kasa, gider, KDV özeti ve muhasebeci PDF'i.
+- [Oto servis programı seçme rehberi](https://garajiva.com/rehber/oto-servis-programi-secerken): Bir servis uygulamasını değerlendirirken kontrol edilecek sekiz konu.
 
 ## Politika ve iletişim
 
-- [Gizlilik politikası](https://garajiva.com/privacy.html)
-- [KVKK aydınlatma metni](https://garajiva.com/kvkk.html)
+- [Gizlilik politikası](https://garajiva.com/privacy)
+- [KVKK aydınlatma metni](https://garajiva.com/kvkk)
 - E-posta: support@garajiva.com
 
 ## Ayrıntılı bağlam
