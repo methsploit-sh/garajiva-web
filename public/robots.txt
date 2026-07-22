@@ -1,3 +1,20 @@
+# AI destekli arama ve cevap motorları
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Genel arama motorları ve herkese açık içerik tarayıcıları
 User-agent: *
 Allow: /
 
