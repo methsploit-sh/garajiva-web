@@ -338,6 +338,10 @@
     .request-copy { padding-top: 20px; }
     .request-copy .section-title { font-size: clamp(44px, 5vw, 67px); }
     .request-aside { margin-top: 34px; padding: 18px 0 0 18px; border-top: 1px solid var(--line); border-left: 3px solid var(--orange); color: var(--ink-soft); font-size: 14px; }
+    .consent { display: flex; gap: 11px; margin-top: 22px; align-items: flex-start; cursor: pointer; }
+    .consent input { margin-top: 3px; width: 17px; height: 17px; flex: 0 0 auto; accent-color: var(--green-700); }
+    .consent span { font-size: 13px; line-height: 1.55; color: var(--ink-soft); }
+    .consent a { color: var(--green-700); font-weight: 800; border-bottom: 1px solid currentColor; }
     .request-form { position: relative; padding: 38px; border: 1px solid var(--ink); background: var(--white); box-shadow: 13px 13px 0 var(--green-100); }
     .request-form::before { content: "DEMO / TALEP FORMU"; display: block; margin-bottom: 28px; font-family: var(--mono); font-size: 11px; font-weight: 900; letter-spacing: 0.11em; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -601,6 +605,10 @@
           </div>
           <div class="field"><label for="rf-note">Kısaca neyi görmek istersiniz?</label><textarea id="rf-note" name="note" rows="3" placeholder="Örn. stok, servis kaydı veya muhasebe ekranı"></textarea></div>
           <input type="text" id="rf-botcheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" />
+          <label class="consent" for="rf-consent">
+            <input type="checkbox" id="rf-consent" name="consent" required />
+            <span><a href="kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>’ni okudum; bilgilerimin demo talebimi değerlendirmek amacıyla işlenmesini ve yurt dışı sunuculara (Web3Forms/Zoho) aktarılmasını kabul ediyorum.</span>
+          </label>
           <div class="form-actions">
             <button id="rf-submit" class="button" type="submit">Talep gönder</button>
             <p id="rf-msg" class="form-message" role="status" aria-live="polite"></p>
@@ -623,6 +631,7 @@
           <a href="#gizlilik">Gizlilik</a>
           <a href="#demo-talep">Demo talep et</a>
           <a href="privacy.html">Gizlilik politikası</a>
+          <a href="kvkk.html">KVKK</a>
           <a href="mailto:support@garajiva.com">Destek</a>
         </nav>
       </div>
@@ -644,10 +653,17 @@
       const email = document.getElementById('rf-email').value.trim();
       const note = document.getElementById('rf-note').value.trim();
       const botcheck = document.getElementById('rf-botcheck').value;
+      const consent = document.getElementById('rf-consent').checked;
 
       if (!name || !phone) {
         formMessage.style.color = '#b42318';
         formMessage.textContent = 'Ad soyad ve telefon alanlarını doldurun.';
+        return;
+      }
+
+      if (!consent) {
+        formMessage.style.color = '#b42318';
+        formMessage.textContent = 'Devam etmek için KVKK Aydınlatma Metni onayını işaretleyin.';
         return;
       }
 
@@ -671,6 +687,7 @@
             'Telefon': phone,
             'E-posta': email || '-',
             'Not': note || '-',
+            'KVKK Onayı': 'Evet (' + new Date().toLocaleString('tr-TR') + ')',
           }),
         });
         const data = await response.json();
