@@ -1,99 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b2d20" />
   <title>Garajiva — Gizlilik Politikası</title>
   <meta name="description" content="Garajiva oto servis yönetim uygulaması gizlilik politikası." />
+  <link rel="icon" href="logo.png" />
   <style>
     :root {
-      --primary: #176b43;
-      --bg: #f6f8f7;
-      --surface: #ffffff;
-      --text: #1c2420;
-      --muted: #5c6b63;
-      --border: #dde5e0;
+      --ink: #10241a;
+      --muted: #526158;
+      --green-950: #08271b;
+      --green-700: #176b43;
+      --paper: #f4f0e7;
+      --white: #fffdf8;
+      --orange: #ec741b;
+      --line: #c7c4b9;
+      --display: "Arial Narrow", "Aptos Display", "Helvetica Neue", Arial, sans-serif;
+      --body: "Aptos", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --primary: #4cc48a;
-        --bg: #121714;
-        --surface: #1b221e;
-        --text: #e7ede9;
-        --muted: #9aa8a0;
-        --border: #2b342f;
-      }
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--body);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 640px; margin: 0 auto; padding: 48px 20px 64px; }
-    h1 { color: var(--primary); font-size: 1.7rem; margin-bottom: 4px; }
-    .updated { color: var(--muted); font-size: 0.9rem; margin-bottom: 28px; }
-    h2 { font-size: 1.1rem; margin: 24px 0 8px; }
-    p { color: var(--muted); margin-bottom: 12px; }
-    a { color: var(--primary); font-weight: 600; }
-    .back { display: inline-block; margin-top: 28px; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    ::selection { background: var(--orange); color: var(--white); }
+    .container { width: min(1040px, calc(100% - 40px)); margin-inline: auto; }
+    header { background: var(--green-950); color: var(--white); }
+    nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--white); text-decoration: none; font-size: 20px; font-weight: 900; letter-spacing: -0.03em; }
+    .brand img { width: 39px; height: 39px; border-radius: 9px; border: 1px solid rgba(255,255,255,.14); }
+    .back { color: rgba(255,253,248,.72); text-decoration: none; font-size: 13px; font-weight: 800; }
+    .back:hover { color: var(--white); }
+    .hero { padding: 76px 0 72px; background: var(--green-950); color: var(--white); }
+    .kicker { color: #62c98d; font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 18px 0 0; font-family: var(--display); font-size: clamp(52px, 8vw, 88px); font-weight: 900; letter-spacing: -.065em; line-height: .92; }
+    .hero p { max-width: 620px; margin: 24px 0 0; color: rgba(255,253,248,.65); font-size: 17px; }
+    .layout { display: grid; grid-template-columns: 230px minmax(0, 680px); gap: 84px; align-items: start; padding: 82px 0 100px; }
+    aside { position: sticky; top: 28px; padding-top: 15px; border-top: 2px solid var(--orange); }
+    aside strong { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    aside span { display: block; margin-top: 12px; color: var(--muted); font-size: 13px; }
+    article section { padding: 0 0 34px; margin: 0 0 34px; border-bottom: 1px solid var(--line); }
+    article section:last-child { border-bottom: 0; }
+    h2 { margin: 0 0 13px; font-family: var(--display); font-size: 29px; letter-spacing: -.035em; line-height: 1.05; }
+    p { margin: 0; color: var(--muted); }
+    p + p { margin-top: 13px; }
+    article a { color: var(--green-700); font-weight: 800; }
+    .notice { padding: 22px 24px; border-left: 4px solid var(--orange); background: var(--white); color: var(--ink); }
+    footer { padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 10px; }
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; gap: 40px; padding-top: 56px; }
+      aside { position: static; }
+      .hero { padding: 58px 0 54px; }
+      .back { font-size: 0; }
+      .back::after { content: "← Siteye dön"; font-size: 13px; }
+    }
   </style>
 </head>
 <body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="brand" href="index.html"><img src="logo.png" alt="" /><span>Garajiva</span></a>
+        <a class="back" href="index.html">← Garajiva ana sayfasına dön</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <h1>Garajiva Gizlilik Politikası</h1>
-    <p class="updated">Son güncelleme: 21 Temmuz 2026</p>
+    <section class="hero">
+      <div class="container">
+        <div class="kicker">Yasal / Gizlilik</div>
+        <h1>Veriniz sizin.<br />Nokta.</h1>
+        <p>Garajiva çevrimdışı çalışır. Servis kayıtlarınız geliştiriciye ait bir sunucuya gönderilmez; cihazınızın uygulama alanında saklanır.</p>
+      </div>
+    </section>
 
-    <p>
-      Garajiva, oto servis kayıtlarının cihaz üzerinde yönetilmesini sağlayan çevrimdışı bir
-      uygulamadır.
-    </p>
+    <div class="container layout">
+      <aside>
+        <strong>Gizlilik politikası</strong>
+        <span>Son güncelleme<br />21 Temmuz 2026</span>
+      </aside>
 
-    <h2>Saklanan bilgiler</h2>
-    <p>
-      Kullanıcının girdiği işletme adı, işletme sahibi adı, telefon, e-posta ve adres ile
-      müşteri, araç, ruhsat, servis, ödeme, stok, randevu, fotoğraf ve video kayıtları
-      uygulamanın yerel depolama alanında saklanır.
-    </p>
+      <article>
+        <section>
+          <h2>Kısaca</h2>
+          <p class="notice">Garajiva’da hesap sunucusu, reklam, analiz veya kullanıcı takip sistemi bulunmaz.</p>
+        </section>
 
-    <h2>Veri aktarımı</h2>
-    <p>
-      Garajiva bu bilgileri geliştiriciye ait bir sunucuya göndermez. Uygulamada hesap
-      sunucusu, reklam, analiz veya izleme sistemi bulunmaz. Kullanıcının WhatsApp paylaşımını
-      veya iOS paylaşım menüsünü bilinçli olarak başlatması halinde seçilen içerik, kullanıcının
-      seçtiği üçüncü taraf uygulamanın kendi gizlilik şartlarına tabi olur.
-    </p>
+        <section>
+          <h2>Saklanan bilgiler</h2>
+          <p>Kullanıcının girdiği işletme adı, işletme sahibi adı, telefon, e-posta ve adres ile müşteri, araç, ruhsat, servis, ödeme, stok, randevu, fotoğraf ve video kayıtları uygulamanın yerel depolama alanında saklanır.</p>
+        </section>
 
-    <h2>Kamera, fotoğraflar ve biyometri</h2>
-    <p>
-      Kamera ve fotoğraf izinleri yalnızca kullanıcının ruhsat, araç kabulü, onarım veya teslim
-      medyası eklemesi için kullanılır. Face ID ve Touch ID doğrulaması iOS tarafından
-      gerçekleştirilir; biyometrik veri Garajiva tarafından okunmaz veya saklanmaz.
-    </p>
+        <section>
+          <h2>Veri aktarımı</h2>
+          <p>Garajiva bu bilgileri geliştiriciye ait bir sunucuya göndermez. Uygulamada hesap sunucusu, reklam, analiz veya izleme sistemi bulunmaz.</p>
+          <p>Kullanıcının WhatsApp paylaşımını veya iOS paylaşım menüsünü bilinçli olarak başlatması hâlinde seçilen içerik, kullanıcının seçtiği üçüncü taraf uygulamanın kendi gizlilik şartlarına tabi olur.</p>
+        </section>
 
-    <h2>Yedekleme</h2>
-    <p>
-      Kullanıcı tarafından dışa aktarılan veritabanı yedekleri, kullanıcının belirlediği parola
-      ile şifrelenir. Videolar ve onarım medyası yedek dosyasına dahil edilmez; ruhsat
-      fotoğrafları yalnızca kullanıcı dışa aktarma sırasında isterse yedeğe eklenir. Yedek
-      dosyasının korunması ve parolanın saklanması kullanıcının sorumluluğundadır.
-    </p>
+        <section>
+          <h2>Kamera, fotoğraflar ve biyometri</h2>
+          <p>Kamera ve fotoğraf izinleri yalnızca kullanıcının ruhsat, araç kabulü, onarım veya teslim medyası eklemesi için kullanılır. Face ID ve Touch ID doğrulaması iOS tarafından gerçekleştirilir; biyometrik veri Garajiva tarafından okunmaz veya saklanmaz.</p>
+        </section>
 
-    <h2>Silme</h2>
-    <p>
-      Kullanıcı Ayarlar ekranındaki “Tüm verileri sil” işlemiyle yerel işletme profilini ve
-      uygulama kayıtlarını cihazdan kaldırabilir. Uygulamanın silinmesi de iOS uygulama
-      alanındaki verileri kaldırır.
-    </p>
+        <section>
+          <h2>Yedekleme</h2>
+          <p>Kullanıcı tarafından dışa aktarılan veritabanı yedekleri, kullanıcının belirlediği parola ile şifrelenir. Videolar ve onarım medyası yedek dosyasına dahil edilmez; ruhsat fotoğrafları yalnızca kullanıcı dışa aktarma sırasında isterse yedeğe eklenir.</p>
+          <p>Yedek dosyasının korunması ve parolanın saklanması kullanıcının sorumluluğundadır.</p>
+        </section>
 
-    <h2>İletişim</h2>
-    <p>
-      Sorularınız ve destek talepleriniz için:
-      <a href="mailto:support@garajiva.com">support@garajiva.com</a>
-    </p>
+        <section>
+          <h2>Silme</h2>
+          <p>Kullanıcı, Ayarlar ekranındaki “Tüm verileri sil” işlemiyle yerel işletme profilini ve uygulama kayıtlarını cihazdan kaldırabilir. Uygulamanın silinmesi de iOS uygulama alanındaki verileri kaldırır.</p>
+        </section>
 
-    <a class="back" href="index.html">← Destek sayfasına dön</a>
+        <section>
+          <h2>İletişim</h2>
+          <p>Sorularınız ve destek talepleriniz için <a href="mailto:support@garajiva.com">support@garajiva.com</a> adresine yazabilirsiniz.</p>
+        </section>
+      </article>
+    </div>
   </main>
+
+  <footer><div class="container">© 2026 MEHMET EMİN TÜRKOĞLU · GARAJIVA</div></footer>
 </body>
 </html>
