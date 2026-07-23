@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b2d20" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Servis Durumu — Garajiva</title>
+  <link rel="icon" href="logo.png" />
+  <style>
+    :root {
+      --ink: #10241a;
+      --muted: #526158;
+      --green-950: #08271b;
+      --green-700: #176b43;
+      --green-100: #dcefe4;
+      --paper: #f4f0e7;
+      --white: #fffdf8;
+      --orange: #ec741b;
+      --line: #c7c4b9;
+      --display: "Arial Narrow", "Aptos Display", "Helvetica Neue", Arial, sans-serif;
+      --body: "Aptos", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    .wrap { width: min(560px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 60px; }
+    header { display: flex; align-items: center; gap: 11px; padding: 8px 0 26px; }
+    header img { width: 38px; height: 38px; border-radius: 9px; }
+    header .brand { font-size: 19px; font-weight: 900; letter-spacing: -0.03em; }
+    header .brand small { display: block; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 16px; }
+    .plate { display: inline-block; font-family: var(--mono); font-weight: 800; font-size: 20px; letter-spacing: .06em; background: var(--green-950); color: var(--white); padding: 8px 14px; border-radius: 8px; }
+    .vehicle-name { margin-top: 12px; font-size: 15px; color: var(--muted); }
+    .status-badge { display: inline-block; margin-top: 4px; padding: 9px 16px; border-radius: 999px; background: var(--green-100); color: var(--green-700); font-weight: 800; font-size: 15px; }
+    .label { font-family: var(--mono); font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .rows { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .rows .val { font-size: 15px; font-weight: 700; }
+    h2 { font-family: var(--display); font-size: 22px; letter-spacing: -.03em; margin: 0 0 14px; }
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li { position: relative; padding: 0 0 18px 22px; border-left: 2px solid var(--green-100); }
+    .timeline li:last-child { border-left-color: transparent; padding-bottom: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); border: 2px solid var(--white); }
+    .timeline .st { font-weight: 800; }
+    .timeline .dt { font-size: 13px; color: var(--muted); }
+    .state { text-align: center; padding: 48px 20px; color: var(--muted); }
+    .state .big { font-family: var(--display); font-size: 26px; letter-spacing: -.03em; color: var(--ink); margin-bottom: 8px; }
+    .spinner { width: 34px; height: 34px; margin: 0 auto 16px; border: 3px solid var(--green-100); border-top-color: var(--green-700); border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    footer { text-align: center; margin-top: 26px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    footer a { color: var(--green-700); font-weight: 700; text-decoration: none; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="logo.png" alt="" />
+      <div class="brand">Garajiva<small>Servis Durumu</small></div>
+    </header>
+
+    <div id="loading" class="state">
+      <div class="spinner"></div>
+      Servis durumu yükleniyor…
+    </div>
+
+    <div id="content" class="hidden">
+      <div class="card">
+        <span id="plate" class="plate"></span>
+        <div id="vehicleName" class="vehicle-name"></div>
+        <div style="margin-top:16px"><span id="status" class="status-badge"></span></div>
+        <div class="rows" style="margin-top:20px">
+          <div><div class="label">Servise giriş</div><div id="serviceDate" class="val">—</div></div>
+          <div><div class="label">Sonraki servis</div><div id="nextDate" class="val">—</div></div>
+        </div>
+      </div>
+
+      <div id="timelineCard" class="card hidden">
+        <h2>Durum geçmişi</h2>
+        <ul id="timeline" class="timeline"></ul>
+      </div>
+    </div>
+
+    <div id="empty" class="state hidden">
+      <div class="big">Bağlantı geçerli değil</div>
+      Bu servis bağlantısı geçersiz olabilir veya paylaşım kapatılmış.<br />
+      Lütfen servisinizden güncel bağlantıyı isteyin.
+    </div>
+
+    <div id="error" class="state hidden">
+      <div class="big">Bağlantı kurulamadı</div>
+      İnternet bağlantınızı kontrol edip tekrar deneyin.
+    </div>
+
+    <footer>
+      <a href="https://garajiva.com">garajiva.com</a> · Oto servisinin dijital hafızası
+    </footer>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://wbpjgsrtzqsftmqicpzc.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_sks9PzpDiA_MxtMZUflGwg_RJkytrwG';
+
+    const show = (id) => {
+      for (const el of ['loading', 'content', 'empty', 'error']) {
+        document.getElementById(el).classList.toggle('hidden', el !== id);
+      }
+    };
+
+    const fmtDate = (value) => {
+      if (!value) return '—';
+      const d = new Date(value);
+      if (isNaN(d)) return '—';
+      return d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' });
+    };
+    const fmtDateTime = (value) => {
+      const d = new Date(value);
+      if (isNaN(d)) return '';
+      return d.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric' }) +
+        ' · ' + d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    };
+
+    function render(snap) {
+      const v = snap.vehicle || {};
+      document.getElementById('plate').textContent = v.plate || 'Araç';
+      document.getElementById('vehicleName').textContent =
+        [v.brand, v.model, v.year].filter(Boolean).join(' ') || '';
+      document.getElementById('status').textContent = snap.currentStatus || 'Serviste';
+      document.getElementById('serviceDate').textContent = fmtDate(snap.serviceDate);
+      document.getElementById('nextDate').textContent = fmtDate(snap.nextServiceDate);
+
+      const events = Array.isArray(snap.statusTimeline) ? snap.statusTimeline : [];
+      if (events.length) {
+        const ul = document.getElementById('timeline');
+        ul.innerHTML = '';
+        for (const e of events) {
+          const li = document.createElement('li');
+          const st = document.createElement('div');
+          st.className = 'st';
+          st.textContent = e.status || '';
+          const dt = document.createElement('div');
+          dt.className = 'dt';
+          dt.textContent = fmtDateTime(e.changedAt);
+          li.append(st, dt);
+          ul.appendChild(li);
+        }
+        document.getElementById('timelineCard').classList.remove('hidden');
+      }
+      show('content');
+    }
+
+    async function load() {
+      const token = decodeURIComponent(location.hash.replace(/^#\/?/, '')).trim();
+      if (!token) { show('empty'); return; }
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/portal_get_snapshot`, {
+          method: 'POST',
+          headers: {
+            apikey: SUPABASE_KEY,
+            Authorization: `Bearer ${SUPABASE_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ p_token: token }),
+        });
+        if (!res.ok) { show('error'); return; }
+        const data = await res.json();
+        if (!data) { show('empty'); return; }
+        render(data);
+      } catch (_) {
+        show('error');
+      }
+    }
+
+    window.addEventListener('hashchange', load);
+    load();
+  </script>
+</body>
+</html>
