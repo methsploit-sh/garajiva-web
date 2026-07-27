@@ -83,20 +83,20 @@
       <div class="container">
         <div class="kicker">Yasal / Gizlilik</div>
         <h1>Veriniz sizin.<br />Nokta.</h1>
-        <p>Garajiva çevrimdışı çalışır. Servis kayıtlarınız geliştiriciye ait bir sunucuya gönderilmez; cihazınızın uygulama alanında saklanır.</p>
+        <p>Garajiva'nın temel servis işlevleri çevrimdışı çalışır. Kayıtlar cihazın uygulama alanında saklanır; müşteri portalı pilotu açılırsa yalnızca kullanıcının açıkça paylaştığı sınırlı servis görünümü senkronize edilir.</p>
       </div>
     </section>
 
     <div class="container layout">
       <aside>
         <strong>Gizlilik politikası</strong>
-        <span>Son güncelleme<br />21 Temmuz 2026</span>
+        <span>Son güncelleme<br />27 Temmuz 2026</span>
       </aside>
 
       <article>
         <section>
           <h2>Kısaca</h2>
-          <p class="notice">Garajiva’da hesap sunucusu, reklam, analiz veya kullanıcı takip sistemi bulunmaz.</p>
+          <p class="notice">Garajiva'nın çekirdeği çevrimdışı önceliklidir; reklam ve davranış analitiği bulunmaz. Müşteri portalı pilotu isteğe bağlıdır ve varsayılan olarak kapalıdır.</p>
         </section>
 
         <section>
@@ -105,8 +105,10 @@
         </section>
 
         <section>
-          <h2>Veri aktarımı</h2>
-          <p>Garajiva bu bilgileri geliştiriciye ait bir sunucuya göndermez. Uygulamada hesap sunucusu, reklam, analiz veya izleme sistemi bulunmaz.</p>
+          <h2>Yerel kayıtlar ve isteğe bağlı portal</h2>
+          <p>Portal özelliği kapalıyken müşteri, araç ve servis kayıtları cihazın uygulama alanında kalır. Temel kayıt, tahsilat, stok, planlama ve raporlama işlemleri internet bağlantısı olmadan çalışır.</p>
+          <p>Kullanıcı müşteri portalına bağlanıp belirli bir servis için paylaşımı açıkça etkinleştirirse yalnızca işletme adı; araç plakası, marka, model ve yılı; servis tarihi, güncel durum, sonraki servis tarihi ve müşteriye görünür durum geçmişi Almanya/Frankfurt bölgesindeki Supabase altyapısına senkronize edilir. Portal erişim anahtarının yalnızca SHA-256 özeti saklanır.</p>
+          <p>Müşteri telefon numarası, e-posta adresi, şasi/VIN, ruhsat görseli, özel usta notu, ödeme ve finans bilgileri portal veri modeline aktarılmaz. Kullanıcı paylaşımı kapatabilir veya bağlantıyı yenileyerek eski erişimi geçersiz kılabilir.</p>
           <p>Kullanıcının WhatsApp paylaşımını veya iOS paylaşım menüsünü bilinçli olarak başlatması hâlinde seçilen içerik, kullanıcının seçtiği üçüncü taraf uygulamanın kendi gizlilik şartlarına tabi olur.</p>
         </section>
 
@@ -123,7 +125,7 @@
 
         <section>
           <h2>Silme</h2>
-          <p>Kullanıcı, Ayarlar ekranındaki “Tüm verileri sil” işlemiyle yerel işletme profilini ve uygulama kayıtlarını cihazdan kaldırabilir. Uygulamanın silinmesi de iOS uygulama alanındaki verileri kaldırır.</p>
+          <p>Kullanıcı, Ayarlar ekranındaki “Tüm verileri sil” işlemiyle yerel işletme profilini ve uygulama kayıtlarını cihazdan kaldırabilir. Uygulamanın silinmesi iOS veya Android uygulama alanındaki verileri kaldırır. Portal pilotu etkinse paylaşımın ayrıca kapatılması ve bulut kopyasının silinmesi gerekir.</p>
         </section>
 
         <section>

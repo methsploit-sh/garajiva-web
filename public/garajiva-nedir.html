@@ -28,7 +28,7 @@
         "name": "Garajiva nedir? Kimler için uygundur?",
         "description": "Garajiva oto servis yönetim uygulamasının hedef kullanıcıları, işlevleri, çalışma biçimi ve sınırları.",
         "inLanguage": "tr-TR",
-        "dateModified": "2026-07-22",
+        "dateModified": "2026-07-27",
         "isPartOf": { "@id": "https://garajiva.com/#website" },
         "about": { "@id": "https://garajiva.com/#software" },
         "mainEntity": { "@id": "https://garajiva.com/#software" }
@@ -38,7 +38,7 @@
         "@id": "https://garajiva.com/#software",
         "name": "Garajiva",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "iOS",
+        "operatingSystem": "iOS, Android",
         "url": "https://garajiva.com/",
         "description": "Dört tekerlekli araçlara hizmet veren oto servisleri için çevrimdışı çalışan mobil servis yönetim uygulaması.",
         "inLanguage": "tr-TR",
@@ -51,7 +51,7 @@
           {
             "@type": "Question",
             "name": "Garajiva nedir?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Garajiva, Türkiye'deki dört tekerlekli araç servisleri ve bağımsız oto tamirhaneler için geliştirilen, iPhone odaklı ve çevrimdışı çalışan mobil servis yönetim uygulamasıdır." }
+            "acceptedAnswer": { "@type": "Answer", "text": "Garajiva, Türkiye'deki dört tekerlekli araç servisleri ve bağımsız oto tamirhaneler için geliştirilen, iOS ve Android'de çalışan çevrimdışı öncelikli mobil servis yönetim uygulamasıdır." }
           },
           {
             "@type": "Question",
@@ -62,6 +62,11 @@
             "@type": "Question",
             "name": "Garajiva motosiklet servisleri için uygun mu?",
             "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Garajiva dört tekerlekli araç servislerine odaklanır ve motosiklet servisi iş akışı içermez." }
+          },
+          {
+            "@type": "Question",
+            "name": "Müşteri servis durumunu internetten görebilir mi?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Müşteri durum sayfasının teknik altyapısı kontrollü pilot için hazırdır. Özellik açıldığında yalnızca ustanın paylaşımı etkinleştirdiği sınırlı servis bilgileri web'de gösterilir; telefon, VIN, ruhsat, özel not ve finans bilgileri paylaşılmaz." }
           },
           {
             "@type": "Question",
@@ -109,7 +114,7 @@
             <h1>Garajiva nedir?</h1>
             <p class="hero-lead">Garajiva, oto servisinin müşteri kabulünden araç teslimine kadar günlük işini telefonda düzenleyen, çevrimdışı öncelikli bir servis yönetim uygulamasıdır.</p>
           </div>
-          <aside class="hero-note"><strong>Kısa cevap</strong>Türkiye'deki bağımsız oto servisler ve tamirhaneler için geliştirilir. iPhone odaklıdır, dört tekerlekli araçlara hizmet veren işletmeleri hedefler ve temel kayıtları cihazda tutar.</aside>
+          <aside class="hero-note"><strong>Kısa cevap</strong>Türkiye'deki bağımsız oto servisler ve tamirhaneler için geliştirilir. iOS ve Android'de çalışır, dört tekerlekli araçlara hizmet veren işletmeleri hedefler ve temel kayıtları cihazda tutar.</aside>
         </div>
       </div>
     </div>
@@ -125,7 +130,7 @@
       </aside>
 
       <article class="article">
-        <div class="summary" id="ozet"><strong>Garajiva tek cümlede:</strong> Müşteri ve araç geçmişini, servis iş emrini, parça stokunu, tahsilatı, randevuyu, bakım hatırlatmasını ve servis belgelerini aynı mobil uygulamada birleştirir.</div>
+        <div class="summary" id="ozet"><strong>Garajiva tek cümlede:</strong> Müşteri ve araç geçmişini, servis iş emrini, hazır işlem şablonlarını, parça stokunu, tahsilatı, randevuyu, bakım hatırlatmasını ve servis belgelerini aynı mobil uygulamada birleştirir.</div>
 
         <section id="cozum">
           <h2>Serviste hangi işleri bir araya getirir?</h2>
@@ -135,7 +140,7 @@
             <div class="feature"><small>02 / OPERASYON</small><h3>İş emri ve durum</h3><p>Bekliyor, onaylandı, parça bekliyor, teslime hazır ve borçlu araçlar ayrılır.</p></div>
             <div class="feature"><small>03 / PARÇA</small><h3>Stok ve satın alma</h3><p>Kullanım ve iade hareketleri izlenir; kritik stoktan parça talebi hazırlanabilir.</p></div>
             <div class="feature"><small>04 / FİNANS</small><h3>Tahsilat ve cari</h3><p>Kısmi ödeme, taksit, nakit, kart, banka, müşteri ve tedarikçi borçları takip edilir.</p></div>
-            <div class="feature"><small>05 / İLETİŞİM</small><h3>Hatırlatma ve WhatsApp</h3><p>Bakım, randevu ve vade zamanı geldiğinde müşteriye gönderilecek mesaj hazırlanır.</p></div>
+            <div class="feature"><small>05 / İLETİŞİM</small><h3>Hatırlatma ve iletişim</h3><p>Bakım, randevu ve vade zamanı geldiğinde WhatsApp mesajı hazırlanır; SMS ve e-posta kısayolları da sunulur.</p></div>
             <div class="feature"><small>06 / BELGE</small><h3>Teklif ve servis PDF'i</h3><p>İşlemler, parçalar, tutarlar, kontrol listesi ve seçilen fotoğraflar belgelenir.</p></div>
           </div>
         </section>
@@ -147,7 +152,7 @@
             <thead><tr><th>İhtiyaç</th><th>Garajiva yaklaşımı</th></tr></thead>
             <tbody>
               <tr><td>Sanayide zayıf internet</td><td>Temel kayıtlar cihazda ve çevrimdışı çalışır.</td></tr>
-              <tr><td>Telefonla hızlı kullanım</td><td>iPhone odaklı mobil arayüz kullanılır.</td></tr>
+              <tr><td>Telefonla hızlı kullanım</td><td>iOS ve Android için sade, büyük dokunma hedefli mobil arayüz kullanılır.</td></tr>
               <tr><td>Hassas müşteri verisi</td><td>Face ID veya Touch ID kilidi ve şifreli yedek bulunur.</td></tr>
               <tr><td>Dağınık defter ve mesajlar</td><td>Araçla ilgili operasyon ve ödeme geçmişi aynı kayıtta birleşir.</td></tr>
             </tbody>
@@ -157,17 +162,18 @@
         <section id="sinirlar">
           <h2>Neyi iddia etmiyor?</h2>
           <p>Güvenilir ürün bilgisi, sınırları da açıkça söylemelidir. Garajiva motosiklet servisleri için tasarlanmamıştır. Ayrıca tahsilat, cari, kasa, gelir-gider ve KDV özeti sunmasına rağmen yasal muhasebe, e-fatura veya e-defter programının yerine geçmez.</p>
-          <div class="callout"><strong>Çevrimdışı çalışma bilinçli bir tercihtir.</strong>Temel kayıtların cihazda tutulması bağlantı kesintilerinde çalışmayı sürdürür. İşletme, şifreli yedek dosyasını güvenli bir yerde saklamaktan sorumludur.</div>
+          <div class="callout"><strong>Çevrimdışı çalışma bilinçli bir tercihtir.</strong>Temel kayıtların cihazda tutulması bağlantı kesintilerinde çalışmayı sürdürür. Müşteri durum sayfası kontrollü pilot olarak ayrıca etkinleştirildiğinde yalnızca ustanın paylaştığı sınırlı servis görünümü internete aktarılır. İşletme, şifreli yedek dosyasını güvenli bir yerde saklamaktan sorumludur.</div>
         </section>
 
         <section id="sss">
           <h2>Kısa ve doğrulanabilir cevaplar</h2>
           <div class="faq">
             <div class="faq-item"><h3>Garajiva internet olmadan çalışır mı?</h3><p>Evet. Temel müşteri, araç ve servis kayıtları cihazda tutulduğu için internet bağlantısı olmadan kullanılabilir.</p></div>
-            <div class="faq-item"><h3>Garajiva iPhone'da çalışır mı?</h3><p>Evet. Garajiva iPhone odaklı mobil uygulama olarak tasarlanmıştır.</p></div>
+            <div class="faq-item"><h3>Garajiva iPhone ve Android'de çalışır mı?</h3><p>Evet. Garajiva iOS ve Android telefonlar için geliştirilir.</p></div>
             <div class="faq-item"><h3>Garajiva motosiklet servisleri için uygun mu?</h3><p>Hayır. Uygulama dört tekerlekli araç servislerine odaklanır.</p></div>
             <div class="faq-item"><h3>Ruhsat ve onarım görselleri saklanabilir mi?</h3><p>Evet. Ruhsat fotoğrafı, araç kabul görselleri ve onarım medyası ilgili müşteri veya servis kaydına eklenebilir.</p></div>
             <div class="faq-item"><h3>Kısmi ödeme ve taksit izlenebilir mi?</h3><p>Evet. Alınan tutar, ödeme yöntemi, taksit ve kalan borç hareket bazında takip edilebilir.</p></div>
+            <div class="faq-item"><h3>Müşteri servis durumunu internetten görebilir mi?</h3><p>Müşteri durum sayfasının teknik altyapısı kontrollü pilot için hazırdır. Özellik açıldığında yalnızca ustanın paylaşımı etkinleştirdiği servis görünür; telefon, VIN, ruhsat, özel not ve finans bilgileri gösterilmez.</p></div>
             <div class="faq-item"><h3>Garajiva nasıl denenir?</h3><p><a href="/#demo-talep">Demo talep formunu</a> doldurarak deneme erişimi isteyebilirsiniz.</p></div>
           </div>
         </section>
@@ -181,6 +187,7 @@
           <a class="related-card" href="/oto-servis-programi"><small>ÜRÜN</small><strong>Oto servis programı</strong><span>Özellikleri inceleyin →</span></a>
           <a class="related-card" href="/oto-tamirhane-yonetimi"><small>OPERASYON</small><strong>Tamirhane yönetimi</strong><span>İş akışını görün →</span></a>
           <a class="related-card" href="/oto-servis-muhasebe"><small>FİNANS</small><strong>Servis muhasebe</strong><span>Tahsilat düzenini görün →</span></a>
+          <a class="related-card" href="/guncellemeler"><small>GÜNCEL</small><strong>Tamamlanan geliştirmeler</strong><span>Sürüm durumunu görün →</span></a>
         </div>
       </div>
     </section>
