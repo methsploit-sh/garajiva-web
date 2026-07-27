@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#0b2d20" />
   <title>Oto Servis Programı ve Tamirhane Uygulaması | Garajiva</title>
-  <meta name="description" content="Garajiva oto servis programı ile müşteri, araç geçmişi, stok, tahsilat, randevu ve bakım takibini çevrimdışı yönetin. Türkiye için mobil çözüm." />
+  <meta name="description" content="Garajiva oto servis programı ile müşteri, araç geçmişi, hazır iş şablonları, stok, tahsilat, randevu ve bakım takibini iOS ve Android'de yönetin." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://garajiva.com/" />
   <link rel="alternate" hreflang="tr-TR" href="https://garajiva.com/" />
   <link rel="alternate" hreflang="x-default" href="https://garajiva.com/" />
   <meta property="og:title" content="Oto Servis Programı ve Tamirhane Uygulaması | Garajiva" />
-  <meta property="og:description" content="Müşteri, araç geçmişi, stok, tahsilat, randevu ve bakım takibini tek mobil oto servis uygulamasında yönetin." />
+  <meta property="og:description" content="Servis kaydı, hazır iş şablonları, kritik stok, tahsilat ve müşteri bilgilendirmesini tek mobil oto servis uygulamasında yönetin." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:url" content="https://garajiva.com/" />
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Garajiva oto servis yönetim uygulaması" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Oto Servis Programı ve Tamirhane Uygulaması | Garajiva" />
-  <meta name="twitter:description" content="Oto servisinizin müşteri, araç, stok, tahsilat ve bakım takibini tek mobil uygulamada yönetin." />
+  <meta name="twitter:description" content="Oto servisinizin kayıt, stok, tahsilat, bakım ve müşteri iletişimini tek mobil uygulamada yönetin." />
   <meta name="twitter:image" content="https://garajiva.com/og.jpg" />
   <link rel="icon" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
@@ -69,7 +69,7 @@
         "name": "Garajiva",
         "url": "https://garajiva.com/",
         "applicationCategory": "BusinessApplication",
-        "operatingSystem": "iOS",
+        "operatingSystem": "iOS, Android",
         "inLanguage": "tr-TR",
         "description": "Dört tekerlekli araçlara hizmet veren oto servisleri için çevrimdışı çalışan mobil servis yönetim uygulaması.",
         "audience": { "@type": "BusinessAudience", "audienceType": "Bağımsız oto servisleri ve tamirhaneler" },
@@ -79,9 +79,13 @@
           "Parça stoku ve satın alma",
           "Tahsilat, cari ve kasa takibi",
           "Randevu ve bakım hatırlatmaları",
+          "Hazır iş ve işlem şablonları",
+          "Ana sayfada kritik stok uyarısı",
+          "WhatsApp, SMS ve e-posta bilgilendirmesi",
           "Teklif ve servis PDF belgeleri",
           "Face ID veya Touch ID uygulama kilidi",
-          "Şifreli yerel yedek"
+          "Şifreli yerel yedek",
+          "İsteğe bağlı müşteri servis durumu paylaşımı"
         ],
         "publisher": { "@id": "https://garajiva.com/#organization" }
       }
@@ -383,6 +387,18 @@
     .feature-row h3 { margin: 0; font-size: 19px; letter-spacing: -0.025em; }
     .feature-row p { margin: 7px 0 0; color: var(--ink-soft); font-size: 14px; }
 
+    .release-section { background: var(--green-950); color: var(--white); }
+    .release-head { display: grid; grid-template-columns: 1fr 0.72fr; gap: 72px; align-items: end; }
+    .release-head .section-intro { color: rgba(255, 253, 248, 0.65); }
+    .release-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 58px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.16); }
+    .release-card { min-height: 245px; padding: 29px; background: var(--green-900); }
+    .release-card small { display: block; color: var(--orange); font-family: var(--mono); font-size: 10px; font-weight: 900; letter-spacing: 0.11em; }
+    .release-card h3 { margin: 37px 0 0; font-family: var(--display); font-size: 25px; letter-spacing: -0.035em; line-height: 1.04; }
+    .release-card p { margin: 14px 0 0; color: rgba(255, 253, 248, 0.62); font-size: 14px; }
+    .release-foot { display: flex; justify-content: space-between; gap: 32px; align-items: center; margin-top: 30px; }
+    .release-foot p { max-width: 700px; margin: 0; color: rgba(255, 253, 248, 0.58); font-size: 13px; }
+    .release-link { color: var(--green-300); font-weight: 900; border-bottom: 1px solid currentColor; white-space: nowrap; }
+
     .privacy-band { position: relative; overflow: hidden; background: var(--green-100); }
     .privacy-band::after {
       content: "OFFLINE";
@@ -460,11 +476,12 @@
       .proof-grid { grid-template-columns: repeat(2, 1fr); }
       .proof-item:nth-child(2) { border-right: 0; }
       .proof-item:nth-child(-n+2) { border-bottom: 1px solid rgba(8, 39, 27, 0.24); }
-      .workflow-head, .feature-layout, .privacy-grid, .request-grid, .seo-hub-head { grid-template-columns: 1fr; gap: 46px; }
+      .workflow-head, .feature-layout, .release-head, .privacy-grid, .request-grid, .seo-hub-head { grid-template-columns: 1fr; gap: 46px; }
       .workflow-item { grid-template-columns: 60px 0.8fr 1.2fr; }
       .feature-sticky { position: static; }
       .product-head { grid-template-columns: 1fr; }
       .product-note { max-width: 520px; }
+      .release-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 720px) {
@@ -491,6 +508,9 @@
       .real-screens { display: flex; gap: 18px; margin-right: -16px; padding-right: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
       .real-screens::-webkit-scrollbar { display: none; }
       .real-screen { flex: 0 0 82%; margin-top: 0 !important; scroll-snap-align: start; }
+      .release-grid { grid-template-columns: 1fr; }
+      .release-card { min-height: auto; }
+      .release-foot { align-items: flex-start; flex-direction: column; }
       .seo-card-grid { grid-template-columns: 1fr; }
       .stage-caption { flex-direction: column; gap: 8px; }
       .form-row { grid-template-columns: 1fr; gap: 0; }
@@ -520,6 +540,7 @@
         <a href="/oto-servis-programi">Oto servis programı</a>
         <a href="#nasil-calisir">Nasıl çalışır?</a>
         <a href="#uygulama">Uygulama</a>
+        <a href="/guncellemeler">Güncellemeler</a>
         <a href="#gizlilik">Gizlilik</a>
         <a class="nav-cta" href="#demo-talep">Demo talep et</a>
       </nav>
@@ -537,7 +558,7 @@
             <a class="button" href="#demo-talep">Demo talep et</a>
             <a class="button secondary" href="#uygulama">Uygulamayı incele</a>
           </div>
-          <div class="hero-footnote"><span></span> Veriler sunucuda değil, yalnızca cihazınızda.</div>
+          <div class="hero-footnote"><span></span> Temel kayıtlar cihazda; portal paylaşımı isteğe bağlıdır.</div>
         </div>
 
         <div class="hero-art" aria-label="Garajiva servis kabul belgesi ve gerçek mobil uygulama ekranı">
@@ -654,6 +675,32 @@
           <article class="feature-row"><span>06</span><div><h3>Bakım ve vade hatırlatmaları</h3><p>Yaklaşan bakımları ve geciken ödemeleri kaçırmayın; hazır WhatsApp metniyle müşteriye ulaşın.</p></div></article>
           <article class="feature-row"><span>07</span><div><h3>Muhasebe ve KDV raporu</h3><p>Aylık gelir-gider, tahsilat ve KDV özetini muhasebeciye gönderilebilecek PDF olarak hazırlayın.</p></div></article>
           <article class="feature-row"><span>08</span><div><h3>Şifreli yedek ve uygulama kilidi</h3><p>Yedeğinizi parolayla şifreleyin; uygulamayı Face ID veya Touch ID ile koruyun.</p></div></article>
+          <article class="feature-row"><span>09</span><div><h3>Hazır işler ve çok kanallı iletişim</h3><p>Sık yapılan işlemleri şablondan ekleyin; müşteriye WhatsApp, SMS veya e-posta üzerinden ulaşın.</p></div></article>
+          <article class="feature-row"><span>10</span><div><h3>Açık/koyu tema ve müşteri portalı pilotu</h3><p>Telefon temasına uyum sağlayın. Usta paylaşımı açtığında sınırlı servis durumunu web'de gösteren portal altyapısı kontrollü pilot için hazırdır.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section release-section" aria-labelledby="release-title">
+      <div class="container">
+        <div class="release-head">
+          <div>
+            <div class="kicker">Son tamamlananlar</div>
+            <h2 class="section-title" id="release-title">Sahadaki küçük sürtünmeleri tek tek kaldırdık.</h2>
+          </div>
+          <p class="section-intro">Yeni geliştirmeler gösterişli menü eklemek için değil; ustanın daha az yazması, daha çabuk haber vermesi ve kritik işi gözden kaçırmaması için yapıldı.</p>
+        </div>
+        <div class="release-grid">
+          <article class="release-card"><small>01 / HIZ</small><h3>Hazır iş şablonları</h3><p>Periyodik bakım ve sık yapılan parça–işçilik paketleri servis kaydına tek dokunuşla eklenir.</p></article>
+          <article class="release-card"><small>02 / STOK</small><h3>Kritik parça ana sayfada</h3><p>Minimum seviyeye inen parça, stok ekranını açmayı beklemeden ana panelde görünür.</p></article>
+          <article class="release-card"><small>03 / İLETİŞİM</small><h3>WhatsApp, SMS, e-posta</h3><p>Durum teslime hazır olduğunda mesaj hazırlanır; gönderme kararı her zaman kullanıcıdadır.</p></article>
+          <article class="release-card"><small>04 / GÖRÜNÜM</small><h3>Gerçek reaktif tema</h3><p>Açık, koyu ve sistem görünümü uygulama çalışırken değişir; Android başlığı da temaya uyar.</p></article>
+          <article class="release-card"><small>05 / GÜVENLİK</small><h3>Kilit ve yedek sertleştirmesi</h3><p>Uygulama kilidi hata durumunda içeriği açmaz; şifreli yedek içe alınmadan önce doğrulanır.</p></article>
+          <article class="release-card"><small>06 / PİLOT</small><h3>Müşteri durum sayfası</h3><p>Yalnızca ustanın açtığı sınırlı servis görünümü için portal altyapısı hazır; özellik henüz kontrollü pilotta.</p></article>
+        </div>
+        <div class="release-foot">
+          <p>Portal; telefon, VIN, ruhsat, özel not ve finans bilgisini müşteri görünümüne taşımaz. Temel servis işlemleri internet olmadan çalışmayı sürdürür.</p>
+          <a class="release-link" href="/guncellemeler">Tüm güncelleme durumunu görün →</a>
         </div>
       </div>
     </section>
@@ -672,6 +719,7 @@
           <a class="seo-card" href="/oto-tamirhane-yonetimi"><small>OPERASYON / İŞ AKIŞI</small><h3>Oto tamirhane yönetimi</h3><p>Araç kabulünden teslimata kadar iş emirlerini, parçaları ve ustaların günlük planını düzenleyin.</p><span>İş akışını görün →</span></a>
           <a class="seo-card" href="/oto-servis-muhasebe"><small>FİNANS / TAHSİLAT</small><h3>Oto servis muhasebe ve cari takip</h3><p>Kısmi ödeme, müşteri borcu, kasa, KDV ve muhasebeci raporlarını karıştırmadan takip edin.</p><span>Muhasebe özellikleri →</span></a>
           <a class="seo-card" href="/rehber/oto-servis-programi-secerken"><small>REHBER / 8 KRİTER</small><h3>Oto servis programı seçerken nelere bakılmalı?</h3><p>Bir servis yazılımını denemeden önce veri güvenliği, kullanım kolaylığı ve yedekleme açısından kontrol edin.</p><span>Satın alma rehberini okuyun →</span></a>
+          <a class="seo-card" href="/guncellemeler"><small>ÜRÜN / SÜRÜM DURUMU</small><h3>Garajiva'da neler tamamlandı?</h3><p>Yayındaki özellikleri, kontrollü portal pilotunu ve sıradaki mağaza hazırlıklarını açık durumlarıyla görün.</p><span>Güncellemeleri okuyun →</span></a>
         </div>
       </div>
     </section>
@@ -680,7 +728,7 @@
       <div class="container privacy-grid">
         <blockquote>“Müşterimin telefonu benim telefonumda kalır.”</blockquote>
         <div class="privacy-detail">
-          <p>Garajiva’da hesap sunucusu, reklam ağı veya kullanıcı takibi yoktur. Müşteri, araç ve servis kayıtları yalnızca uygulamanın cihaz içindeki alanında tutulur.</p>
+          <p>Garajiva'nın temel kayıtları cihaz içindeki SQLite alanında tutulur; reklam ağı ve davranış analitiği yoktur. Portal pilotu açılırsa yalnızca ustanın açıkça paylaştığı sınırlı servis durumu buluta aktarılır.</p>
           <a href="/privacy">Gizlilik politikasını okuyun →</a>
         </div>
       </div>
@@ -725,13 +773,14 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="#top"><img src="logo.png" alt="" /><span>Garajiva</span></a>
-          <p class="footer-note">Oto servisinin günlük işini sadeleştiren, tamamen çevrimdışı servis yönetim uygulaması.</p>
+          <p class="footer-note">Oto servisinin günlük işini sadeleştiren, çevrimdışı öncelikli iOS ve Android servis yönetim uygulaması.</p>
         </div>
         <nav class="footer-links" aria-label="Alt menü">
           <a href="/oto-servis-programi">Oto servis programı</a>
           <a href="/oto-tamirhane-yonetimi">Tamirhane yönetimi</a>
           <a href="/oto-servis-muhasebe">Servis muhasebe</a>
           <a href="/garajiva-nedir">Garajiva nedir?</a>
+          <a href="/guncellemeler">Güncellemeler</a>
           <a href="/rehber/oto-servis-programi-secerken">Program seçme rehberi</a>
           <a href="#nasil-calisir">Nasıl çalışır?</a>
           <a href="#uygulama">Uygulama</a>

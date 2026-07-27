@@ -1,28 +1,46 @@
 # Garajiva ürün bilgi özeti
 
-Son güncelleme: 22 Temmuz 2026
+Son güncelleme: 27 Temmuz 2026
 Resmî web sitesi: https://garajiva.com/
 İletişim: support@garajiva.com
 
 ## Garajiva nedir?
 
-Garajiva, Türkiye'deki bağımsız oto servisleri ve oto tamirhaneler için geliştirilen mobil servis yönetim uygulamasıdır. Dört tekerlekli araç servislerine odaklanır; motosiklet servisi iş akışı içermez. Uygulama iPhone üzerinde çalışmak ve servis içinde telefonla kullanılmak üzere tasarlanmıştır.
+Garajiva, Türkiye'deki bağımsız oto servisleri ve oto tamirhaneler için geliştirilen iOS ve Android mobil servis yönetim uygulamasıdır. Dört tekerlekli araç servislerine odaklanır; motosiklet servisi iş akışı içermez. Temel servis işlevleri çevrimdışı önceliklidir ve cihazdaki SQLite veritabanında çalışır.
 
-## Hangi sorunları çözer?
+## Bugün tamamlanan işlevler
 
-- Müşteri, telefon, plaka, şasi/VIN, ruhsat fotoğrafı ve geçmiş servis kayıtlarını aynı kartta tutar.
-- Araç kabulünü, şikâyeti, yapılan işlemleri, kullanılan parçaları, fotoğraf ve videoları, ödemeyi ve teslim bilgisini aynı servis kaydında birleştirir.
+- Müşteri, telefon, e-posta, plaka, şasi/VIN, ruhsat fotoğrafı ve geçmiş servis kayıtlarını aynı kayıt zincirinde tutar.
+- Araç kabulünü, şikâyeti, hazır işlem şablonlarını, kullanılan parçaları, fotoğraf ve videoları, kontrol listesini, ödemeyi ve teslim bilgisini aynı servis kaydında birleştirir.
 - Servis durumlarını bekliyor, onaylandı, parça bekliyor, teslime hazır ve borçlu gibi etiketlerle ayırır.
-- Teklif, müşteri onayı ve profesyonel servis PDF'i hazırlanmasına yardımcı olur.
-- Parça alım, kullanım, iade ve düzeltme hareketlerini izler; serviste parça kullanıldığında stok düşümünü destekler.
-- Kritik stoktan satın alma veya parça talebi oluşturmayı; tedarikçi ve beklenen teslim tarihini takip etmeyi destekler.
+- Teklif, müşteri onayı, teklif PDF'i ve fotoğraflı profesyonel servis PDF'i oluşturur.
+- Parça alım, kullanım, iade ve düzeltme hareketlerini maliyet geçmişiyle izler; serviste parça kullanıldığında stok düşer.
+- Kritik stok seviyesine gelen parçaları ana sayfada gösterir ve satın alma/parça talebi akışına bağlar.
 - Kısmi ödeme, taksit, nakit, kart ve banka hareketleriyle müşteri borçlarını, tedarikçi borçlarını ve kasaları izler.
-- Yaklaşan bakım, randevu ve ödeme vadesi için hatırlatma üretir; müşteriye gönderilecek WhatsApp mesajını hazırlar.
-- Aylık gelir, gider ve KDV özetlerini muhasebeciye gönderilebilecek PDF biçiminde hazırlar.
+- Randevu, usta, lift/bölüm, tahmini süre ve araç durumlarını operasyon panosunda birleştirir.
+- Bakım, randevu, garanti ve ödeme vadesi için yerel bildirim üretir.
+- Teslime hazır veya teslim edildi durumunda kullanıcı onayıyla gönderilecek WhatsApp mesajını hazırlar; SMS ve e-posta kısayolları sunar.
+- Aylık gelir, gider, tahsilat ve KDV özetlerini muhasebeciye gönderilebilecek PDF biçiminde hazırlar.
+- İş/parça kârlılığı, ortalama servis süresi ve tahsilat oranı göstergeleri sunar.
+- Face ID, Touch ID veya cihaz parolası uygulama kilidi; AES-256-GCM parola korumalı yedek sunar.
+- Açık, koyu ve sistem temasını uygulama çalışırken reaktif olarak uygular.
 
 ## Kullanım ve veri yaklaşımı
 
-Garajiva çevrimdışı öncelikli çalışır. Temel müşteri, araç ve servis kayıtları uygulamanın cihaz içindeki alanında tutulur. Uygulama açıkken Face ID veya Touch ID kilidi kullanılabilir. Yedek dosyaları parola ile şifrelenebilir. Bu yaklaşım, sürekli internet bağlantısı gerektirmeden servis kaydı açmayı amaçlar.
+Garajiva çevrimdışı öncelikli çalışır. Temel müşteri, araç, servis, ödeme, stok, randevu ve rapor işlemleri internet olmadan kullanılabilir. Reklam ve davranış analitiği SDK'sı bulunmaz.
+
+## Müşteri portalı: kontrollü pilot
+
+Müşterinin aracının servis durumunu web'den takip edebilmesi için yerel görünüm modeli, tenant izolasyonlu bulut şeması, senkron kuyruğu ve web sayfası hazırlanmıştır. Özellik genel kullanıma açık değildir; mobil uygulamada özellik bayrağı kapalıdır.
+
+Pilot açıldığında yalnızca kullanıcının belirli bir servis için paylaşımı etkinleştirdiği şu alanlar senkronize edilebilir:
+
+- İşletme adı
+- Araç plakası, marka, model ve yılı
+- Servis tarihi, güncel durum ve sonraki servis tarihi
+- Müşteriye görünür durum geçmişi
+
+Portal veri modeline müşteri telefonu/e-postası, VIN, ruhsat görseli, özel usta notu, ödeme veya finans bilgisi aktarılmaz. Portal internet gerektirir; portalın çalışmaması temel mobil servis işlemlerini durdurmaz.
 
 ## Kimler için uygundur?
 
@@ -36,20 +54,20 @@ Garajiva çevrimdışı öncelikli çalışır. Temel müşteri, araç ve servis
 ## Kimler için uygun değildir?
 
 - Motosiklet servisleri
-- Yalnızca masaüstü veya tarayıcı tabanlı bir çalışma düzeni isteyen işletmeler
+- Yalnızca masaüstü veya tarayıcı tabanlı çalışma isteyen işletmeler
 - Garajiva'yı yasal muhasebe, e-fatura veya e-defter sisteminin yerine kullanmak isteyen işletmeler
 
-Garajiva operasyon, tahsilat ve raporlama takibi sağlar; yasal muhasebe veya e-belge yazılımı olduğu iddia edilmez.
+Garajiva operasyon, tahsilat ve raporlama takibi sağlar; yasal muhasebe veya e-belge yazılımı olduğunu iddia etmez.
 
-## Kısa cevaplar
+## Doğrulanabilir kısa cevaplar
 
 ### Garajiva internet olmadan çalışır mı?
 
-Evet. Temel servis kayıtları cihazda tutulduğu için internet bağlantısı olmadan kullanılabilir.
+Evet. Temel servis kayıtları cihazda tutulduğu için internet bağlantısı olmadan kullanılabilir. İsteğe bağlı müşteri portalı internete ihtiyaç duyar.
 
-### Garajiva iPhone'da çalışır mı?
+### Garajiva iPhone ve Android'de çalışır mı?
 
-Evet. Ürün iPhone odaklı mobil uygulama olarak tasarlanmıştır.
+Evet. Ürün iOS ve Android telefonlar için geliştirilir.
 
 ### Garajiva motosiklet servisleri için uygun mu?
 
@@ -63,6 +81,10 @@ Evet. Ruhsat fotoğrafı, araç kabul görselleri ve onarım medyası ilgili mü
 
 Evet. Alınan tutar, ödeme yöntemi, taksit ve kalan borç hareket bazında takip edilebilir.
 
+### Müşteri aracının durumunu web'den görebilir mi?
+
+Bu özelliğin teknik altyapısı kontrollü pilot için hazırdır; genel kullanıma henüz açılmamıştır. Pilot açıldığında yalnızca ustanın paylaştığı sınırlı servis görünümü web'de gösterilir.
+
 ### Garajiva nasıl denenir?
 
 https://garajiva.com/#demo-talep adresindeki form üzerinden demo erişimi talep edilir.
@@ -70,6 +92,7 @@ https://garajiva.com/#demo-talep adresindeki form üzerinden demo erişimi talep
 ## Kaynak sayfalar
 
 - https://garajiva.com/garajiva-nedir
+- https://garajiva.com/guncellemeler
 - https://garajiva.com/oto-servis-programi
 - https://garajiva.com/oto-tamirhane-yonetimi
 - https://garajiva.com/oto-servis-muhasebe

@@ -1,12 +1,15 @@
 # Garajiva
 
-> Garajiva, Türkiye'deki dört tekerlekli araç servisleri ve bağımsız oto tamirhaneler için geliştirilen, iPhone odaklı ve çevrimdışı çalışan mobil servis yönetim uygulamasıdır.
+> Garajiva, Türkiye'deki dört tekerlekli araç servisleri ve bağımsız oto tamirhaneler için geliştirilen, iOS ve Android'de çalışan çevrimdışı öncelikli mobil servis yönetim uygulamasıdır.
 
-Garajiva; müşteri ve araç geçmişini, iş emirlerini, servis durumlarını, parça stoklarını, satın alma taleplerini, tahsilat ve cari hareketlerini, randevuları, bakım hatırlatmalarını ve servis belgelerini aynı uygulamada toplar. Uygulama motosiklet servisleri için tasarlanmamıştır. Temel servis verileri cihazda tutulur; uygulama kilidi Face ID veya Touch ID ile, yedekler ise parola ile korunabilir. Demo erişimi web sitesindeki talep formu üzerinden istenir.
+Garajiva; müşteri ve araç geçmişini, iş emirlerini, hazır işlem şablonlarını, servis durumlarını, parça stoklarını, satın alma taleplerini, tahsilat ve cari hareketlerini, randevuları, bakım hatırlatmalarını ve servis belgelerini aynı uygulamada toplar. Uygulama motosiklet servisleri için tasarlanmamıştır. Temel servis kayıtları cihazda çalışır; uygulama kilidi biyometri veya cihaz parolasıyla, yedekler ise kullanıcı parolasıyla korunabilir.
 
-## Ürün bilgileri
+Müşteri servis durum sayfasının yerel, bulut ve web teknik altyapısı hazırdır ancak genel kullanıma açık değildir. Kontrollü pilotta özellik etkinleştirilirse yalnızca ustanın belirli bir servis için açıkça paylaştığı sınırlı durum görünümü senkronize edilir. Telefon, e-posta, VIN, ruhsat görseli, özel not ve finans bilgileri portal kapsamına alınmaz.
 
-- [Garajiva nedir?](https://garajiva.com/garajiva-nedir): Hedef kullanıcı, kapsam, temel özellikler, sınırlar ve kısa cevaplar.
+## Ürün ve güncel durum
+
+- [Garajiva nedir?](https://garajiva.com/garajiva-nedir): Hedef kullanıcı, kapsam, çalışma biçimi, sınırlar ve kısa cevaplar.
+- [Garajiva güncellemeleri](https://garajiva.com/guncellemeler): Tamamlanan özellikler, portal pilotu ve mağaza öncesi kalan doğrulamalar.
 - [Oto servis programı](https://garajiva.com/oto-servis-programi): Müşteri, araç, servis geçmişi, stok, tahsilat ve bakım takibi.
 - [Oto tamirhane yönetimi](https://garajiva.com/oto-tamirhane-yonetimi): Araç kabulünden teslimata günlük servis iş akışı.
 - [Oto servis muhasebe ve cari takip](https://garajiva.com/oto-servis-muhasebe): Kısmi ödeme, borç, kasa, gider, KDV özeti ve muhasebeci PDF'i.
@@ -20,4 +23,4 @@ Garajiva; müşteri ve araç geçmişini, iş emirlerini, servis durumlarını, 
 
 ## Ayrıntılı bağlam
 
-- [Garajiva ürün bilgi özeti](https://garajiva.com/llms-full.txt): Yapay zekâ destekli arama ve soru-cevap sistemleri için genişletilmiş, kaynak bağlantılı ürün özeti.
+- [Garajiva ürün bilgi özeti](https://garajiva.com/llms-full.txt): Kaynak bağlantılı, tamamlanan/pilot/planlanan ayrımı içeren genişletilmiş ürün özeti.
