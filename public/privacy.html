@@ -67,12 +67,14 @@
       .back::after { content: "← Siteye dön"; font-size: 13px; }
     }
   </style>
+  <link rel="stylesheet" href="/seo-pages.css" />
+  <script src="/seo-pages.js" defer></script>
 </head>
-<body>
-  <header>
+<body class="legal-page">
+  <header class="site-header">
     <div class="container">
-      <nav>
-        <a class="brand" href="/"><img src="logo.png" alt="" /><span>Garajiva</span></a>
+      <nav class="nav" aria-label="Ana menü">
+        <a class="brand" href="/"><img src="/logo.png" alt="Garajiva logosu" /><span>Garajiva</span></a>
         <a class="back" href="/">← Garajiva ana sayfasına dön</a>
       </nav>
     </div>
@@ -142,6 +144,6 @@
     </div>
   </main>
 
-  <footer><div class="container">© 2026 MEHMET EMİN TÜRKOĞLU · GARAJIVA</div></footer>
+  <footer><div class="container footer-row"><span>© 2026 MEHMET EMİN TÜRKOĞLU · GARAJIVA</span><span><a href="/kvkk">KVKK</a> · <a href="mailto:support@garajiva.com">support@garajiva.com</a></span></div></footer>
 </body>
 </html>
